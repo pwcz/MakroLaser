@@ -1,0 +1,6 @@
+[
+  { "id": "breakfast", "name": "Śniadanie", "order": 1 },
+  { "id": "lunch", "name": "Obiad", "order": 2 },
+  { "id": "dinner", "name": "Kolacja", "order": 3 },
+  { "id": "snacks", "name": "Przekąski", "order": 4 }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "oatmeal",
+    "name": "Owsianka",
+    "categoryId": "breakfast",
+    "ingredients": [
+      { "id": "oats", "name": "Płatki owsiane", "productIds": ["oat-flakes"], "defaultProductId": "oat-flakes", "selectedProductId": "oat-flakes", "quantity": 80, "step": 5 },
+      { "id": "almonds", "name": "Migdały", "productIds": ["almonds"], "defaultProductId": "almonds", "selectedProductId": "almonds", "quantity": 10, "step": 1 },
+      { "id": "chia", "name": "Chia", "productIds": ["chia-seeds"], "defaultProductId": "chia-seeds", "selectedProductId": "chia-seeds", "quantity": 5, "step": 1 },
+      { "id": "sunflower", "name": "Słonecznik", "productIds": ["sunflower-seeds"], "defaultProductId": "sunflower-seeds", "selectedProductId": "sunflower-seeds", "quantity": 10.7, "step": 1 },
+      { "id": "pumpkin", "name": "Pestki dyni", "productIds": ["pumpkin-seeds"], "defaultProductId": "pumpkin-seeds", "selectedProductId": "pumpkin-seeds", "quantity": 4.3, "step": 1 },
+      { "id": "cocoa", "name": "Kakao", "productIds": ["cocoa"], "defaultProductId": "cocoa", "selectedProductId": "cocoa", "quantity": 3, "step": 1 },
+      { "id": "flaxseed", "name": "Siemię lniane", "productIds": ["flaxseed"], "defaultProductId": "flaxseed", "selectedProductId": "flaxseed", "quantity": 5, "step": 1 },
+      { "id": "skyr", "name": "Skyr", "productIds": ["skyr-natural"], "defaultProductId": "skyr-natural", "selectedProductId": "skyr-natural", "quantity": 150, "step": 10 },
+      { "id": "milk", "name": "Mleko migdałowe", "productIds": ["almond-milk-lovege", "almond-milk-lidl", "almond-milk-tymbark"], "defaultProductId": "almond-milk-lovege", "selectedProductId": "almond-milk-lovege", "quantity": 250, "step": 10 }
+    ]
+  },
+  {
+    "id": "turkey-panko-fries",
+    "name": "Indyk w panko z frytkami i warzywami",
+    "categoryId": "lunch",
+    "ingredients": [
+      { "id": "vegetables", "name": "Mieszanka warzyw", "productIds": ["hortex-italian-mix"], "defaultProductId": "hortex-italian-mix", "selectedProductId": "hortex-italian-mix", "quantity": 225, "step": 25 },
+      { "id": "turkey", "name": "Indyk", "productIds": ["turkey-breast"], "defaultProductId": "turkey-breast", "selectedProductId": "turkey-breast", "quantity": 200, "step": 10 },
+      { "id": "skyr", "name": "Skyr", "productIds": ["skyr-natural"], "defaultProductId": "skyr-natural", "selectedProductId": "skyr-natural", "quantity": 15, "step": 5 },
+      { "id": "panko", "name": "Panko", "productIds": ["panko"], "defaultProductId": "panko", "selectedProductId": "panko", "quantity": 10, "step": 5 },
+      { "id": "fries", "name": "Frytki", "productIds": ["fries-thin-proste-historie"], "defaultProductId": "fries-thin-proste-historie", "selectedProductId": "fries-thin-proste-historie", "quantity": 250, "step": 10 }
+    ]
+  },
+  {
+    "id": "turkey-beans-corn-rice",
+    "name": "Indyk z fasolą, kukurydzą i ryżem",
+    "categoryId": "dinner",
+    "servings": 3,
+    "ingredients": [
+      { "id": "turkey", "name": "Indyk", "productIds": ["turkey-breast"], "defaultProductId": "turkey-breast", "selectedProductId": "turkey-breast", "quantity": 600, "step": 25 },
+      { "id": "skyr", "name": "Skyr", "productIds": ["skyr-natural"], "defaultProductId": "skyr-natural", "selectedProductId": "skyr-natural", "quantity": 20, "step": 5 },
+      { "id": "panko", "name": "Panko", "productIds": ["panko"], "defaultProductId": "panko", "selectedProductId": "panko", "quantity": 10, "step": 5 },
+      { "id": "tomato-pulp", "name": "Pulpa pomidorowa", "productIds": ["mutti-polpa"], "defaultProductId": "mutti-polpa", "selectedProductId": "mutti-polpa", "quantity": 800, "step": 50 },
+      { "id": "corn", "name": "Kukurydza (odsączona)", "productIds": ["corn-bonduelle"], "defaultProductId": "corn-bonduelle", "selectedProductId": "corn-bonduelle", "quantity": 285, "step": 5 },
+      { "id": "beans", "name": "Fasola czerwona (odsączona)", "productIds": ["red-beans-pudliszki"], "defaultProductId": "red-beans-pudliszki", "selectedProductId": "red-beans-pudliszki", "quantity": 240, "step": 5 },
+      { "id": "rice", "name": "Ryż basmati (suchy)", "productIds": ["basmati-rice"], "defaultProductId": "basmati-rice", "selectedProductId": "basmati-rice", "quantity": 150, "step": 10 }
+    ]
+  },
+  {
+    "id": "fish-fries",
+    "name": "Ryba z frytkami",
+    "categoryId": "lunch",
+    "ingredients": [
+      { "id": "fish", "name": "Ryba", "productIds": ["cod-loin", "salmon-norwegian"], "defaultProductId": "cod-loin", "selectedProductId": "cod-loin", "quantity": 400, "step": 25 },
+      { "id": "paprika", "name": "Papryka słodka", "productIds": ["paprika-sweet"], "defaultProductId": "paprika-sweet", "selectedProductId": "paprika-sweet", "quantity": 10, "step": 1 },
+      { "id": "lemon-juice", "name": "Sok z cytryny (1,5 cytryny)", "productIds": ["lemon-juice"], "defaultProductId": "lemon-juice", "selectedProductId": "lemon-juice", "quantity": 45, "step": 5 },
+      { "id": "fries", "name": "Frytki", "productIds": ["fries-thin-proste-historie"], "defaultProductId": "fries-thin-proste-historie", "selectedProductId": "fries-thin-proste-historie", "quantity": 250, "step": 10 }
+    ]
+  },
+  {
+    "id": "green-curry-turkey-rice",
+    "name": "Zielone curry z indykiem i ryżem",
+    "categoryId": "lunch",
+    "servings": 2,
+    "ingredients": [
+      { "id": "turkey", "name": "Indyk", "productIds": ["turkey-breast"], "defaultProductId": "turkey-breast", "selectedProductId": "turkey-breast", "quantity": 400, "step": 25 },
+      { "id": "curry-paste", "name": "Pasta curry zielona", "productIds": ["green-curry-paste-hoa"], "defaultProductId": "green-curry-paste-hoa", "selectedProductId": "green-curry-paste-hoa", "quantity": 56.5, "step": 5 },
+      { "id": "zucchini", "name": "Cukinia", "productIds": ["zucchini"], "defaultProductId": "zucchini", "selectedProductId": "zucchini", "quantity": 200, "step": 25 },
+      { "id": "carrots", "name": "Marchew (3 szt.)", "productIds": ["carrot"], "defaultProductId": "carrot", "selectedProductId": "carrot", "quantity": 180, "step": 10 },
+      { "id": "bouillon", "name": "Kostka rosołowa (3/4)", "productIds": ["chicken-bouillon-cube"], "defaultProductId": "chicken-bouillon-cube", "selectedProductId": "chicken-bouillon-cube", "quantity": 7.5, "step": 2.5 },
+      { "id": "skyr", "name": "Skyr", "productIds": ["skyr-natural"], "defaultProductId": "skyr-natural", "selectedProductId": "skyr-natural", "quantity": 50, "step": 5 },
+      { "id": "rice", "name": "Ryż basmati (suchy)", "productIds": ["basmati-rice"], "defaultProductId": "basmati-rice", "selectedProductId": "basmati-rice", "quantity": 200, "step": 10 }
+    ]
+  },
+  {
+    "id": "pasta-tomato-twarog",
+    "name": "Makaron w sosie pomidorowym z twarogiem",
+    "categoryId": "dinner",
+    "servings": 3,
+    "ingredients": [
+      { "id": "pasta", "name": "Makaron rotelle (suchy)", "productIds": ["pasta-la-molisana-rotelle"], "defaultProductId": "pasta-la-molisana-rotelle", "selectedProductId": "pasta-la-molisana-rotelle", "quantity": 250, "step": 10 },
+      { "id": "tomato-pulp", "name": "Pulpa pomidorowa (2 opak.)", "productIds": ["mutti-polpa"], "defaultProductId": "mutti-polpa", "selectedProductId": "mutti-polpa", "quantity": 800, "step": 50 },
+      { "id": "twarog", "name": "Twaróg chudy", "productIds": ["twarog-chudy-kaufland"], "defaultProductId": "twarog-chudy-kaufland", "selectedProductId": "twarog-chudy-kaufland", "quantity": 250, "step": 10 },
+      { "id": "paprika-paste", "name": "Pasta paprykowa (łyżeczka)", "productIds": ["eros-pista"], "defaultProductId": "eros-pista", "selectedProductId": "eros-pista", "quantity": 5, "step": 1 }
+    ]
+  }
+]
