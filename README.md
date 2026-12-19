@@ -4,6 +4,13 @@ A lightweight personal nutrition calculator for individual meals. It is a static
 Vue 3 + TypeScript app with no backend: all data is stored in the browser's
 `localStorage`. The UI is in Polish.
 
+## Project documentation
+
+- [AGENTS.md](AGENTS.md): rules and workflow for AI coding agents.
+- [docs/](docs/): how the app works (product scope, architecture, data model,
+  calculations, decisions, deployment).
+- [specs/](specs/): one spec per feature, with its status. Start new features here.
+
 ## Local development
 
 Requires Node.js 24.
