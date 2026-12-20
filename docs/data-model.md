@@ -52,6 +52,17 @@ compatible products can fill.
 
 Switching the product changes only `selectedProductId`; it never edits the product.
 
+Alternatives can be added and removed in the app (spec 007; rules in
+`addAlternative` / `removeAlternative` in `src/domain/meals.ts`):
+
+- Only a product with the same unit that is not in the list yet can be added. It is
+  appended and becomes the selected product; the default stays.
+- The last product cannot be removed. Removing the default makes the selected product the
+  default (or the first remaining one if the selected product was removed too). Removing
+  the selected product selects the default.
+- Neither changes `quantity`, `step`, `name` or `id`, and neither touches the product
+  database. Resetting a seed meal restores its seed alternatives.
+
 ## Validation
 
 `validateAppState` (in `src/domain/validation.ts`) checks imported and loaded data:

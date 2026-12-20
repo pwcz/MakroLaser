@@ -36,8 +36,9 @@ export interface MealCategory {
  * compatible products. All products in `productIds` must share the same unit,
  * because the quantity is kept when switching products.
  *
- * `productIds` is a plain list so that alternatives can later be added or
- * removed through the UI without changing the model.
+ * Alternatives are added and removed with addAlternative / removeAlternative
+ * (src/domain/meals.ts), which keep the list non-empty and the default and
+ * selected product inside it.
  */
 export interface MealIngredient {
   /** Unique within its meal. */
