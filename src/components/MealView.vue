@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import { alternativeChoices } from '../domain/meals'
 import { mealServingTotals } from '../domain/nutrition'
+import type { Meal } from '../domain/types'
 import { formatKcal, formatQuantity, pluralize } from '../utils/format'
 import { useBoard } from '../state/useBoard'
 import { useRoute } from '../state/useRoute'
@@ -27,6 +29,30 @@ const servingsText = computed(() => {
     : `${formatQuantity(servings)} porcji`
 })
 const canReset = computed(() => board.canResetMeal(props.mealId))
+
+/**
+ * Edit mode for ingredients (spec 007, R0): off by default, not saved, off again for another meal.
+ * "Anuluj" puts the meal back as it was when edit mode started; "Gotowe" keeps the changes.
+ */
+const editing = ref(false)
+let mealBeforeEdit: Meal | undefined
+
+function startEditing(): void {
+  mealBeforeEdit = board.snapshotMeal(props.mealId)
+  editing.value = true
+}
+
+function finishEditing(): void {
+  editing.value = false
+  mealBeforeEdit = undefined
+}
+
+function cancelEditing(): void {
+  if (mealBeforeEdit) board.restoreMeal(mealBeforeEdit)
+  finishEditing()
+}
+
+watch(() => props.mealId, finishEditing)
 
 // Meals created in the app (not in the seed data) can be renamed and deleted.
 const isUserMeal = computed(() => board.isUserMeal(props.mealId))
@@ -152,17 +178,46 @@ function deleteMeal(): void {
           :ingredient="ingredient"
           :products="board.productIndex.value"
           :servings="totals.servings"
+          :editing="editing"
+          :alternative-choices="alternativeChoices(ingredient, board.sortedProducts.value, board.productIndex.value)"
           @update:quantity="board.setQuantity(meal.id, ingredient.id, $event)"
           @select-product="board.selectProduct(meal.id, ingredient.id, $event)"
           @remove="board.removeIngredient(meal.id, ingredient.id)"
+          @add-alternative="board.addAlternative(meal.id, ingredient.id, $event)"
+          @remove-alternative="board.removeAlternative(meal.id, ingredient.id, $event)"
         />
         <li v-if="meal.ingredients.length === 0" class="py-4 text-sm text-slate-500">Ten posiłek nie ma składników.</li>
       </ul>
 
-      <AddIngredient
-        :products="board.sortedProducts.value"
-        @add="(productId, quantity) => board.addIngredient(meal!.id, productId, quantity)"
-      />
+      <!-- Edit controls stay hidden until "Edytuj składniki" is pressed (spec 007, R0). -->
+      <div class="flex flex-wrap items-start justify-between gap-x-3">
+        <AddIngredient
+          v-if="editing"
+          class="min-w-0 flex-1"
+          :products="board.sortedProducts.value"
+          @add="(productId, quantity) => board.addIngredient(meal!.id, productId, quantity)"
+        />
+        <div class="ml-auto flex items-center gap-1 py-2.5">
+          <button
+            v-if="editing"
+            type="button"
+            class="rounded-md px-2 py-1 text-sm text-slate-500 hover:bg-slate-100"
+            @click="cancelEditing"
+          >
+            Anuluj
+          </button>
+          <button
+            type="button"
+            class="flex items-center gap-1.5 rounded-md px-2 py-1 text-sm"
+            :class="editing ? 'font-medium text-emerald-700 hover:bg-emerald-50' : 'text-slate-500 hover:bg-slate-100'"
+            :aria-pressed="editing"
+            @click="editing ? finishEditing() : startEditing()"
+          >
+            <AppIcon v-if="!editing" name="edit" class="size-4" />
+            {{ editing ? 'Gotowe' : 'Edytuj składniki' }}
+          </button>
+        </div>
+      </div>
     </section>
 
     <footer class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">

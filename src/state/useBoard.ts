@@ -1,6 +1,12 @@
 import { computed, ref, watch } from 'vue'
 import { categories, createInitialState, getSeedMeal } from '../data/seed'
-import { cleanMealName, createIngredient, isValidServings } from '../domain/meals'
+import {
+  addAlternative as withAlternative,
+  cleanMealName,
+  createIngredient,
+  isValidServings,
+  removeAlternative as withoutAlternative,
+} from '../domain/meals'
 import { indexProducts, sanitizeQuantity } from '../domain/nutrition'
 import { createProductId, findProductUsage, type ProductUsage } from '../domain/products'
 import type { AppState, CategoryId, Meal, MealIngredient, Product } from '../domain/types'
@@ -60,6 +66,24 @@ function addIngredient(mealId: string, productId: string, quantity: number): voi
   meal.ingredients.push(createIngredient(product, sanitizeQuantity(quantity), existingIds))
 }
 
+/** Adds a same-unit product to the ingredient's alternatives and selects it. */
+function addAlternative(mealId: string, ingredientId: string, productId: string): boolean {
+  const ingredient = findIngredient(mealId, ingredientId)
+  const next = ingredient && withAlternative(ingredient, productId, productIndex.value)
+  if (!ingredient || !next) return false
+  Object.assign(ingredient, next)
+  return true
+}
+
+/** Removes a product from the ingredient's alternatives; the last product is never removed. */
+function removeAlternative(mealId: string, ingredientId: string, productId: string): boolean {
+  const ingredient = findIngredient(mealId, ingredientId)
+  const next = ingredient && withoutAlternative(ingredient, productId)
+  if (!ingredient || !next) return false
+  Object.assign(ingredient, next)
+  return true
+}
+
 function removeIngredient(mealId: string, ingredientId: string): void {
   const meal = findMeal(mealId)
   if (meal) meal.ingredients = meal.ingredients.filter((i) => i.id !== ingredientId)
@@ -107,6 +131,18 @@ function canResetMeal(mealId: string): boolean {
 }
 
 /** Restores the meal exactly as defined in the seed: ingredients, quantities and default products. */
+/** A detached copy of the meal, e.g. to undo the changes made in edit mode. */
+function snapshotMeal(mealId: string): Meal | undefined {
+  const meal = findMeal(mealId)
+  return meal && (JSON.parse(JSON.stringify(meal)) as Meal)
+}
+
+/** Puts back a meal saved with snapshotMeal (same id); does nothing if the meal no longer exists. */
+function restoreMeal(snapshot: Meal): void {
+  const index = state.value.meals.findIndex((m) => m.id === snapshot.id)
+  if (index !== -1) state.value.meals[index] = snapshot
+}
+
 function resetMeal(mealId: string): void {
   const seedMeal = getSeedMeal(mealId)
   const index = state.value.meals.findIndex((m) => m.id === mealId)
@@ -182,6 +218,8 @@ export function useBoard() {
     selectProduct,
     addIngredient,
     removeIngredient,
+    addAlternative,
+    removeAlternative,
     addMeal,
     setServings,
     isUserMeal,
@@ -189,6 +227,8 @@ export function useBoard() {
     deleteMeal,
     canResetMeal,
     resetMeal,
+    snapshotMeal,
+    restoreMeal,
     productUsage,
     addProduct,
     updateProduct,

@@ -9,7 +9,7 @@ index.html
       │     └── AppSidebar → CategoryGroup → HighlightText
       └── one page, chosen by the current route:
             ├── WelcomeView        #/
-            ├── MealView           #/meal/<id>   → MealSummary, IngredientRow, QuantityInput, AddIngredient
+            ├── MealView           #/meal/<id>   → MealSummary, IngredientRow (→ AddAlternative), QuantityInput, AddIngredient
             ├── NewMealView        #/new-meal
             ├── ProductsView       #/products    → ProductForm
             └── SettingsView       #/settings

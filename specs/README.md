@@ -68,3 +68,4 @@ Committing and pushing happen only when you ask.
 | 004 | [MakroLaser branding and icons](004-branding-and-icons.md) | Done |
 | 005 | [GitHub Pages deployment](005-github-pages-deployment.md) | Done |
 | 006 | [Android home screen install](006-android-home-screen.md) | Done |
+| 007 | [Manage product alternatives of an ingredient](007-ingredient-alternatives.md) | Done |

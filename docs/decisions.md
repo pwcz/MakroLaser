@@ -71,3 +71,20 @@ icon is the logo at 72 % on the dark background `#04060c`, inside Android's safe
 **Consequences:** no hard-coded base path and no build step for the manifest; the existing
 `base` setting keeps working. On iPhone the installed app may keep `localStorage` separate
 from Safari, so data has to be imported inside it once.
+
+## D10. Editing ingredient alternatives keeps the slot always valid
+
+**Context:** spec 007 lets the user add and remove an ingredient's product alternatives.
+The default and the selected product must always be in the list, and the list must
+never be empty, or the meal fails validation on the next load or import.
+**Decision:** the rules live in pure functions in `src/domain/meals.ts`, which return a new
+ingredient or `null`. The last product cannot be removed. A newly added alternative
+becomes the selected product, so its values show right away, and the default does not
+change. Removing the default makes the selected product the default (or the first remaining
+one), and removing the selected product selects the default.
+**Consequences:** no data model or schema change; old exports and the seed stay valid.
+There is no separate "set as default" action. The per-meal reset restores the seed list.
+The controls that change a meal's structure (add/remove alternatives, delete or add an
+ingredient) appear only in an edit mode ("Edytuj składniki"), which is not saved.
+"Anuluj" restores a copy of the meal taken when edit mode starts. Changes are still saved
+as they happen, so leaving the page during edit mode keeps them.
